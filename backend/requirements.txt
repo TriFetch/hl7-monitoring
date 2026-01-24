@@ -1,0 +1,24 @@
+# Core FastAPI framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+pydantic==2.5.0
+
+# HL7 parsing
+hl7==0.4.5
+
+# FHIR resources (R5)
+fhir.resources==7.1.0
+
+# OpenAI for AI semantic mapping
+openai>=1.3.0
+
+# PDF extraction (PyMuPDF is better quality than PyPDF2)
+PyMuPDF==1.24.0
+PyPDF2==3.0.1
+
+# HTTP requests for Nanonets OCR
+requests==2.31.0
+
+# Environment variables
+python-dotenv==1.0.0

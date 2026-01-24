@@ -1,0 +1,6 @@
+MSH|^~\&|SendingApp|SendingFac|ReceivingApp|ReceivingFac|20240115120000||ADT^A01|MSG00001|P|2.5
+EVN|A01|20240115120000
+PID|1||MRN123456^^^Hospital^MR||DOE^JOHN^M||19650315|M|||123 MAIN ST^^SAN FRANCISCO^CA^94102||555-1234|||S||12345678|123-45-6789
+PV1|1|I|ICU^201^A|||12345^SMITH^JANE^A^MD||67890^JONES^ROBERT^B^MD|MED||||ADM|||12345^SMITH^JANE^A^MD|INP|ACC123456|||||||||||||||||||||||||20240115100000
+DG1|1||I10^Essential hypertension^ICD10||20240115120000
+OBX|1|TX|CLINICAL_NOTE||Patient presents with chest pain radiating to left arm. ECG shows ST elevation. Troponin elevated at 2.5. Suspected STEMI.||||||F

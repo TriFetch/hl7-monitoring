@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --qvera-primary: #2C5282;
+  --qvera-secondary: #4A5568;
+  --qvera-accent: #3182CE;
+  --success: #38A169;
+  --warning: #D69E2E;
+  --danger: #E53E3E;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #F7FAFC;
+  color: #1A202C;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Card styles - using standard shadow */
+.card {
+  @apply bg-white rounded-lg shadow border border-gray-200;
+}
+
+.card:hover {
+  @apply shadow-md;
+}
+
+/* Code blocks */
+.code-block {
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Status badges */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-danger {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: #2C5282;
+  @apply text-white font-semibold py-2.5 px-4 rounded-lg transition-colors;
+}
+
+.btn-primary:hover {
+  background-color: #1e3a5f;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 text-gray-700 font-semibold py-2.5 px-4 rounded-lg transition-colors border border-gray-300;
+}
+
+.btn-secondary:hover {
+  @apply bg-gray-200;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-gray-300;
+  border-top-color: #2C5282;
+}
+
+/* Tab styles */
+.tab-active {
+  color: #2C5282;
+  border-bottom: 2px solid #2C5282;
+}
+
+.tab-inactive {
+  @apply text-gray-500;
+}
+
+.tab-inactive:hover {
+  @apply text-gray-700;
+}
+
+/* Transaction status indicators */
+.status-dot {
+  @apply w-2 h-2 rounded-full;
+}
+
+.status-success {
+  @apply bg-green-500;
+}
+
+.status-processing {
+  @apply bg-blue-500 animate-pulse;
+}
+
+.status-failed {
+  @apply bg-red-500;
+}
+
+.status-warning {
+  @apply bg-yellow-500;
+}
+
+/* Custom shadow for cards */
+.shadow-card {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
