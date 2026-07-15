@@ -1,0 +1,74 @@
+name: Require engineering metadata
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - labeled
+      - unlabeled
+      - reopened
+      - synchronize
+      - ready_for_review
+
+permissions:
+  contents: read
+
+jobs:
+  require-linear-issue:
+    name: Linear issue linked
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify Linear issue relationship
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if [[ ",${PR_LABELS}," == *",linear-exempt,"* ]]; then
+            echo "Linear validation was explicitly exempted by a maintainer."
+            exit 0
+          fi
+
+          if printf '%s\n%s\n' "${PR_TITLE}" "${PR_BODY}" \
+            | grep -Eiq '(fixes|part of)[[:space:]]+PR-[0-9]+'; then
+            echo "A valid Linear issue relationship was found."
+            exit 0
+          fi
+
+          echo "::error::Add 'Fixes PR-123' or 'Part of PR-123' to the pull request title or description."
+          exit 1
+
+  require-branch-name:
+    name: Branch name follows convention
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify branch name
+        shell: bash
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if [[ ",${PR_LABELS}," == *",linear-exempt,"* ]]; then
+            echo "Branch validation was explicitly exempted by a maintainer."
+            exit 0
+          fi
+
+          if printf '%s' "${PR_AUTHOR}" | grep -Eq '\[bot\]$'; then
+            echo "Automated bot branch is exempt from the human branch-name format."
+            exit 0
+          fi
+
+          if printf '%s' "${HEAD_BRANCH}" \
+            | grep -Eq '^[a-z0-9][a-z0-9._-]*/(feature|fix|hotfix|chore|docs|refactor|test|ci)/pr-[0-9]+-[a-z0-9][a-z0-9-]*$'; then
+            echo "Branch name follows the TriFetch convention."
+            exit 0
+          fi
+
+          echo "::error::Rename the branch to <github-username>/<type>/pr-123-short-description."
+          exit 1
+
